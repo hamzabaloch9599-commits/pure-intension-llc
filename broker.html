@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pure Intentions Inc. | Premium Freight Brokerage & Logistics</title>
+<meta name="description" content="Pure Intentions Inc. connects shippers with reliable carriers. Driven by purpose, we move freight safely across the nation. View our fleet, network, and recent shipments." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          midnight: '#0A1422', deepnavy: '#111F30', steel: '#233B52',
+          slate: '#536579', offwhite: '#F4F5F4', amber: '#D4A15F',
+          gold: '#C5A059',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Space Grotesk"', 'sans-serif'],
+          serif: ['"Playfair Display"', 'serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#0A1422; color:#F4F5F4; overflow-x:hidden; font-family: Inter, system-ui, sans-serif; }
+  ::selection { background:#D4A15F; color:#0A1422; }
+
+  section[id], div[id] { scroll-margin-top: 90px; }
+
+  .hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .vignette { background: radial-gradient(ellipse at center, rgba(10,20,34,0.2) 0%, rgba(10,20,34,0.95) 100%); }
+  .editorial-line { background: linear-gradient(90deg, transparent, #D4A15F 30%, #D4A15F 70%, transparent); height:1px; }
+  .nav-scrolled { background: rgba(10,20,34,0.96); backdrop-filter: blur(14px); border-bottom:1px solid rgba(212,161,95,0.15); }
+  
+  .btn-amber { background:#D4A15F; color:#0A1422; transition: all .35s cubic-bezier(.22,1,.36,1); }
+  .btn-amber:hover { background:#fff; transform: translateY(-2px); box-shadow:0 18px 40px -18px rgba(212,161,95,.7); }
+  .btn-ghost { border:1px solid rgba(244,245,244,0.35); color:#F4F5F4; transition:all .3s; }
+  .btn-ghost:hover { border-color:#D4A15F; color:#D4A15F; }
+
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity:1; transform:translateY(0); }
+
+  .service-row { transition: background .4s ease; }
+  .service-row:hover { background: rgba(255,255,255,0.03); }
+  .service-row:hover .service-img { transform: scale(1.06); }
+  .service-row:hover .service-arrow { transform: translateX(8px); color:#D4A15F; }
+  .service-img { transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+  .service-arrow { transition: all .4s; }
+
+  .route-path { stroke-dasharray: 6 8; animation: dash 18s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -600; } }
+
+  .modal-backdrop { background: rgba(10,20,34,0.94); backdrop-filter: blur(8px); }
+  .modal-anim { animation: modalIn .5s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes modalIn { from { opacity:0; transform: translateY(30px) } to { opacity:1; transform: translateY(0) } }
+  
+  .form-field { background: transparent; border:0; border-bottom:1px solid rgba(10,20,34,0.15); color:#0A1422; padding:12px 0; width:100%; transition: border-color .3s; font-size: 15px; appearance:none; -webkit-appearance:none; }
+  .form-field:focus { outline:none; border-bottom-color:#D4A15F; }
+  .form-field::placeholder { color: rgba(10,20,34,0.3); }
+  .form-label { font-size:.65rem; letter-spacing:.24em; text-transform:uppercase; color:#536579; font-weight:500; display:block; margin-bottom:4px; }
+
+  .social-icon { transition: all 0.3s ease; }
+  .social-icon:hover { color: #D4A15F; transform: translateY(-3px); }
+  
+  /* Fleet Card Hover */
+  .fleet-card:hover .fleet-img { transform: scale(1.05); }
+  .fleet-img { transition: transform 0.8s ease; }
+  
+  /* Video Container */
+  .video-container { position: relative; overflow: hidden; border-radius: 4px; }
+  .video-container video { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* =========================================================
+   CUSTOM PI LOGO (Based on your provided image)
+   ========================================================= */
+const LogoMark = ({ className = "w-10 h-10" }) => (
+  <svg className={className} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 50 5 C 25 5 5 25 5 50 C 5 75 25 95 50 95" stroke="#D4A15F" strokeWidth="5" strokeLinecap="round" />
+    <path d="M 50 15 C 30 15 15 30 15 50 C 15 70 30 85 50 85" stroke="#D4A15F" strokeWidth="2" strokeLinecap="round" />
+    <path d="M 30 85 L 30 30 L 60 30 C 75 30 75 55 60 55 L 30 55" stroke="#F4F5F4" strokeWidth="12" strokeLinejoin="round" />
+    <path d="M 75 30 L 75 85" stroke="#F4F5F4" strokeWidth="12" strokeLinecap="round" />
+    <path d="M 35 65 L 45 75" stroke="#D4A15F" strokeWidth="5" strokeLinecap="round" />
+    <path d="M 55 65 L 65 75" stroke="#D4A15F" strokeWidth="5" strokeLinecap="round" />
+  </svg>
+);
+
+/* =========================================================
+   DATA: ACCURATE US MAP COORDINATES (Normalized to 960x600)
+   ========================================================= */
+const ROUTES = [
+  { id: 'chi-dal', from: 'Chicago, IL', to: 'Dallas, TX', fromXY: [550, 180], toXY: [460, 460] },
+  { id: 'lax-phx', from: 'Los Angeles, CA', to: 'Phoenix, AZ', fromXY: [120, 380], toXY: [200, 440] },
+  { id: 'atl-nsh', from: 'Atlanta, GA', to: 'Nashville, TN', fromXY: [700, 410], toXY: [640, 330] },
+  { id: 'nyc-clt', from: 'New York, NY', to: 'Charlotte, NC', fromXY: [740, 160], toXY: [720, 420] },
+  { id: 'sea-pdx', from: 'Seattle, WA', to: 'Portland, OR', fromXY: [100, 130], toXY: [120, 150] },
+  { id: 'mia-atl', from: 'Miami, FL', to: 'Atlanta, GA', fromXY: [780, 560], toXY: [700, 410] },
+];
+
+/* =========================================================
+   DATA: EXPANDED FLEET (8 Types)
+   ========================================================= */
+const FLEET_DATA = [
+  { name: '53\' Dry Van', img: 'https://sanimgcdn.com/u/4a6431e3eac9d0cded476cb08d919094.png', cap: '45,000 lbs', desc: 'Standard enclosed trailer for general freight, palletized goods, and retail shipments.' },
+  { name: '53\' Reefer', img: 'https://sanimgcdn.com/u/902c723d5d4d16b745da1ca0e53f5ea3.jpg', cap: '43,000 lbs', desc: 'Temperature-controlled unit capable of maintaining -20°F to 55°F for perishables.' },
+  { name: '48\' Flatbed', img: 'https://sanimgcdn.com/u/c72834bbb09097fe4f7e1050e1b88076.jpg', cap: '48,000 lbs', desc: 'Open-deck trailer for oversized, industrial, and construction materials.' },
+  { name: 'Step Deck', img: 'https://sanimgcdn.com/u/a83b1174d4dcf81295ca08418a92bab1.jpg', cap: '46,000 lbs', desc: 'Drop-deck design for taller loads that exceed standard flatbed height limits.' },
+  { name: 'Box Truck', img: 'https://sanimgcdn.com/u/13d7ffaf080cd2656f5ec247419933df.jpg', cap: '10,000 lbs', desc: 'Ideal for local moves, residential deliveries, and smaller commercial loads.' },
+  { name: 'Hotshot', img: 'https://sanimgcdn.com/u/f31b5c69eaf409ae1e25ea0b016e32da.jpg', cap: 'N/A', desc: 'Expedited flatbed service for time-critical freight that fits on a 40\' deck.' },
+  { name: 'Cargo Van', img: 'https://sanimgcdn.com/u/5ae248f855d21df8657fc22528644350.jpg', cap: '3,500 lbs', desc: 'Sprinter-style vans for urgent, small-package, or last-mile delivery needs.' },
+  { name: 'Power Only', img: 'https://sanimgcdn.com/u/0838a8d8cc54c73b79217e226472f275.jpg', cap: 'N/A', desc: 'Tractor-only service for drop-and-hook operations and trailer repositioning.' },
+];
+
+/* =========================================================
+   DATA: SHIPMENT SHOWCASE (Replaced Proof of Performance)
+   ========================================================= */
+const SHIPMENTS = [
+  { id: 'SHP-1042', lane: 'Chicago, IL → Dallas, TX', equip: 'Reefer', weight: '42,000 lbs', commodity: 'General freight', status: 'Delivered', img: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=400&q=80' },
+  { id: 'SHP-1041', lane: 'Los Angeles, CA → Phoenix, AZ', equip: 'Dry Van', weight: '38,500 lbs', commodity: 'General freight', status: 'Delivered', img: 'https://images.unsplash.com/photo-1592838064575-70ed626d3a0e?w=400&q=80' },
+  { id: 'SHP-1040', lane: 'Atlanta, GA → Nashville, TN', equip: 'Flatbed', weight: '45,000 lbs', commodity: 'General freight', status: 'In Transit', img: 'https://sanimgcdn.com/u/c72834bbb09097fe4f7e1050e1b88076.jpg' },
+  { id: 'SHP-1039', lane: 'New York, NY → Charlotte, NC', equip: 'Dry Van', weight: '22,000 lbs', commodity: 'General freight', status: 'Delivered', img: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=400&q=80' },
+];
+
+const TESTIMONIALS = [
+  { quote: "Pure Intentions isn't just a broker; they are a partner. Their communication during peak season kept our supply chain moving when others failed.", name: "Operations Manager", company: "Midwest Manufacturing" },
+  { quote: "The transparency is refreshing. I always know where my freight is and what to expect. They truly operate with pure intentions.", name: "Supply Chain Director", company: "National Retailer" },
+  { quote: "As a carrier, getting paid on time and having clear load details makes all the difference. This team respects the drivers.", name: "Owner-Operator", company: "CDL Independent" },
+];
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  const go = (id) => (e) => { e.preventDefault(); setOpen(false); setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth'}), 50); };
+
+  return (
+    <header className={'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ' + (scrolled ? 'nav-scrolled py-3' : 'py-6')}>
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between mt-4 md:mt-6">
+        <a href="#home" onClick={go('home')} className="flex items-center gap-3 group">
+          <LogoMark className="w-12 h-12" />
+          <div className="leading-none">
+            <div className="font-display text-[18px] tracking-[0.1em] font-bold text-white group-hover:text-amber transition-colors">PURE INTENTIONS</div>
+            <div className="font-sans text-[8px] tracking-[0.42em] mt-1 text-amber">FREIGHT & LOGISTICS</div>
+          </div>
+        </a>
+        <nav className="hidden lg:flex items-center gap-8">
+          {['Home', 'Why Us', 'Fleet', 'Network', 'Shipments', 'Reviews', 'Contact'].map((item) => (
+            <a key={item} href={'#'+item.toLowerCase().replace(' ','-')} onClick={go(item.toLowerCase().replace(' ','-'))}
+               className="group relative font-sans text-[11px] tracking-[0.22em] uppercase text-white/70 hover:text-white transition-colors">
+              {item}
+              <span className="absolute -bottom-2 left-0 w-0 h-[1px] bg-amber transition-all duration-500 group-hover:w-full" />
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-4">
+          <a href="#quote" onClick={go('quote')} className="hidden md:inline-flex items-center gap-2 btn-amber px-6 py-3 text-[11px] tracking-[0.22em] uppercase font-semibold rounded-sm">
+            Get a Quote <span aria-hidden="true">→</span>
+          </a>
+          <button aria-label="Open menu" onClick={() => setOpen(true)} className="lg:hidden text-white p-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="fixed inset-0 z-50 modal-backdrop lg:hidden" onClick={() => setOpen(false)}>
+          <div className="absolute right-0 top-0 h-full w-[82%] max-w-sm bg-midnight p-8 flex flex-col modal-anim border-l border-white/10" onClick={(e)=>e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-12">
+              <div className="flex items-center gap-3"><LogoMark className="w-8 h-8" /><span className="font-display font-bold text-white">PURE INTENTIONS</span></div>
+              <button onClick={() => setOpen(false)} className="text-white/70 text-2xl">&times;</button>
+            </div>
+            <nav className="flex flex-col gap-6">
+              {['Home', 'Why Us', 'Fleet', 'Network', 'Shipments', 'Reviews', 'Contact'].map((item) => (
+                <a key={item} href={'#'+item.toLowerCase().replace(' ','-')} onClick={go(item.toLowerCase().replace(' ','-'))} className="font-display text-2xl text-white/80 hover:text-amber transition-colors">{item}</a>
+              ))}
+            </nav>
+            <a href="#quote" onClick={go('quote')} className="mt-auto btn-amber text-center px-6 py-4 text-[11px] tracking-[0.22em] uppercase font-semibold rounded-sm">Get a Quote →</a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+/* =========================================================
+   HERO — Working Video (Pexels Trucking)
+   ========================================================= */
+function Hero() {
+  const [videoOk, setVideoOk] = useState(true);
+  return (
+    <section id="home" className="relative min-h-[100vh] w-full overflow-hidden">
+      {videoOk && (
+        <video className="hero-video" autoPlay muted loop playsInline preload="auto"
+          poster="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1920&q=200"
+          onError={() => setVideoOk(false)}>
+          <source src="https://videotourl.com/videos/1796142367304-6130d473-419b-4f92-a8c9-e947cdf82a7a.mp4" />
+        </video>
+      )}
+      {!videoOk && <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1920&q=200" alt="Truck on highway" className="hero-video" />}
+
+      <div className="absolute inset-0 vignette" />
+      <div className="absolute inset-0 bg-gradient-to-b from-midnight/60 via-midnight/30 to-midnight" />
+
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 pt-48 pb-28 min-h-[100vh] flex flex-col justify-center">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="w-8 h-[1px] bg-amber" />
+          <span className="font-sans text-[10px] md:text-[11px] tracking-[0.32em] uppercase text-white/70">Pure Intentions Inc.</span>
+        </div>
+
+        <h1 className="font-display font-semibold text-white leading-[0.92] tracking-[-0.03em] text-[clamp(2.8rem,7vw,6.5rem)] max-w-[16ch]">
+          Moving Freight.<br />
+          <span className="text-amber">Driven by Purpose.</span>
+        </h1>
+
+        <p className="mt-8 max-w-xl text-white/70 text-base md:text-lg leading-relaxed font-light">
+          We connect businesses with trusted carriers, ensuring your freight moves safely, efficiently, and transparently across the nation. Uniting as 1 Logistics Circle.
+        </p>
+
+        <div className="mt-12 flex flex-col sm:flex-row gap-4">
+          <a href="#quote" onClick={(e)=>{e.preventDefault(); document.getElementById('quote').scrollIntoView({behavior:'smooth'});}} className="btn-amber px-8 py-4 text-[11px] tracking-[0.24em] uppercase font-semibold rounded-sm text-center">
+            Request a Quote
+          </a>
+          <a href="#network" onClick={(e)=>{e.preventDefault(); document.getElementById('network').scrollIntoView({behavior:'smooth'});}} className="btn-ghost px-8 py-4 text-[11px] tracking-[0.24em] uppercase font-semibold rounded-sm text-center">
+            Explore Our Network
+          </a>
+        </div>
+
+        {/* Live Stats Bar */}
+        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-8">
+            <div><div className="text-amber font-display text-2xl font-bold">12M+</div><div className="text-xs text-white/50 uppercase tracking-wider">Miles Driven</div></div>
+            <div><div className="text-amber font-display text-2xl font-bold">98.5%</div><div className="text-xs text-white/50 uppercase tracking-wider">On-Time Delivery</div></div>
+            <div><div className="text-amber font-display text-2xl font-bold">500+</div><div className="text-xs text-white/50 uppercase tracking-wider">Active Carriers</div></div>
+            <div><div className="text-amber font-display text-2xl font-bold">2,400</div><div className="text-xs text-white/50 uppercase tracking-wider">Loads Moved</div></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   WHY US (Detailed Explanation with Working Video)
+   ========================================================= */
+function WhyUs() {
+  const [videoOk, setVideoOk] = useState(true);
+  return (
+    <section id="why-us" className="bg-offwhite text-midnight py-24 md:py-32 relative overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="reveal">
+            <span className="font-sans text-[11px] tracking-[0.32em] uppercase text-slate">Why Shippers Connect With Us</span>
+            <div className="editorial-line my-6 w-24" />
+            <h2 className="font-display font-semibold text-[clamp(2rem,4vw,3.6rem)] leading-[1.05] tracking-[-0.02em]">
+              We Move <span className="text-amber">Safe.</span><br/>We Move <span className="text-amber">Smart.</span>
+            </h2>
+            <div className="mt-8 space-y-6 text-slate text-lg leading-relaxed">
+              <p>At Pure Intentions Inc., we believe logistics is built on trust. We don't just move freight; we protect your supply chain. Our approach is centered on understanding each shipment, coordinating transportation carefully, and creating professional relationships that move business forward.</p>
+              <ul className="space-y-4 mt-6">
+                <li className="flex items-start gap-3"><span className="w-2 h-2 bg-amber rounded-full mt-2"/> <div><strong className="text-midnight">Vetted Carrier Network:</strong> We only work with carriers who have passed strict safety and compliance checks.</div></li>
+                <li className="flex items-start gap-3"><span className="w-2 h-2 bg-amber rounded-full mt-2"/> <div><strong className="text-midnight">Real-Time Communication:</strong> You are never left in the dark. We provide updates at every milestone.</div></li>
+                <li className="flex items-start gap-3"><span className="w-2 h-2 bg-amber rounded-full mt-2"/> <div><strong className="text-midnight">Transparent Pricing:</strong> No hidden fees. We provide clear, competitive quotes upfront.</div></li>
+              </ul>
+            </div>
+          </div>
+          <div className="reveal">
+             <div className="video-container aspect-video bg-gray-900 group cursor-pointer relative">
+                {videoOk ? (
+                    <video className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" autoPlay muted loop playsInline
+                        onError={() => setVideoOk(false)}>
+                        <source src="https://videotourl.com/videos/1796140187226-50cf27c7-791e-4c15-87c0-dcd58fee0c59.mov" />
+                    </video>
+                ) : (
+                    <img src="https://sanimgcdn.com/u/6f331f7cc4f6fda4deeea2fe219c964c.png" alt="Logistics Operations" className="w-full h-full object-cover opacity-60" />
+                )}
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <div className=" rounded-full bg-amber flex items-center justify-center text-midnight pl-1 mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                       
+                    </div>
+                    <div className="text-white font-display font-bold text-xl tracking-wider drop-shadow-lg"></div>
+                    <div className="text-white/80 text-sm mt-1 drop-shadow"></div>
+                </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   EXPANDED FLEET (8 Types)
+   ========================================================= */
+function Fleet() {
+    return (
+        <section id="fleet" className="bg-midnight text-white py-24 md:py-36">
+            <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+                <div className="text-center mb-16 reveal">
+                    <span className="font-sans text-[11px] tracking-[0.32em] uppercase text-amber">Our Equipment</span>
+                    <h2 className="mt-5 font-display font-semibold text-[clamp(2rem,4vw,3.5rem)]">The Right Trailer for the Job.</h2>
+                    <p className="mt-4 text-white/50 max-w-2xl mx-auto">From standard dry vans to specialized flatbeds and expedited vans, we have the equipment to handle any freight challenge.</p>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {FLEET_DATA.map((f, i) => (
+                        <div key={i} className="fleet-card bg-deepnavy border border-white/5 rounded-sm overflow-hidden reveal">
+                            <div className="aspect-[4/3] overflow-hidden">
+                                <img src={f.img} alt={f.name} className="fleet-img w-full h-full object-cover opacity-80 hover:opacity-100" />
+                            </div>
+                            <div className="p-6">
+                                <h3 className="font-display text-xl font-bold text-white mb-2">{f.name}</h3>
+                                <div className="text-xs text-amber font-mono mb-3">Max Capacity: {f.cap}</div>
+                                <p className="text-sm text-white/50 leading-relaxed">{f.desc}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
+/* =========================================================
+   NETWORK MAP (Accurate & Interactive)
+   ========================================================= */
+function NetworkMap() {
+  const [active, setActive] = useState(ROUTES[0].id);
+  const route = ROUTES.find((r) => r.id === active) || ROUTES[0];
+
+  const d = useMemo(() => {
+    const [x1,y1] = route.fromXY; const [x2,y2] = route.toXY;
+    const mx = (x1+x2)/2; const my = Math.min(y1,y2) - 40;
+    return `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+  }, [route]);
+
+  return (
+    <section id="network" className="bg-deepnavy text-white py-24 md:py-36 relative overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-10 mb-14">
+          <div className="lg:col-span-7 reveal">
+            <span className="font-sans text-[11px] tracking-[0.32em] uppercase text-amber">The Network</span>
+            <h2 className="mt-5 font-display font-semibold text-[clamp(2rem,4vw,3.6rem)] leading-[1.05] tracking-[-0.02em]">Connecting Freight.<br/>Connecting Possibilities.</h2>
+          </div>
+          <div className="lg:col-span-5 reveal flex items-end">
+            <p className="text-white/60 leading-relaxed">From coast to coast, we connect shipments across the contiguous United States with reliable routing and real-time tracking.</p>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-8 reveal">
+            <div className="relative bg-white/5 border border-white/10 rounded-sm p-4 md:p-8 shadow-2xl">
+              <div className="relative w-full aspect-[16/10] overflow-hidden bg-midnight/50 rounded">
+                {/* Stylized US Map Vector Background */}
+                <svg viewBox="0 0 960 600" className="absolute inset-0 w-full h-full opacity-10">
+                    <path d="M120,100 L800,100 L850,300 L700,500 L200,500 L50,300 Z" fill="none" stroke="#D4A15F" strokeWidth="2"/>
+                    <text x="480" y="300" textAnchor="middle" fill="#D4A15F" fontSize="40" opacity="0.3" fontFamily="Space Grotesk">USA ROUTE NETWORK</text>
+                </svg>
+
+                {/* Dynamic Route Overlay */}
+                <svg viewBox="0 0 900 600" className="absolute inset-0 w-full h-full" style={{zIndex:10}}>
+                  <defs>
+                    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#D4A15F" stopOpacity="0.6"/>
+                      <stop offset="100%" stopColor="#D4A15F" stopOpacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  {/* Active Route Line */}
+                  <circle cx={route.fromXY[0]} cy={route.fromXY[1]} r="60" fill="url(#glow)"/>
+                  <circle cx={route.toXY[0]} cy={route.toXY[1]} r="60" fill="url(#glow)"/>
+                  
+                  <path d={d} fill="none" stroke="#0A1422" strokeWidth="8" strokeLinecap="round"/>
+                  <path d={d} fill="none" stroke="#D4A15F" strokeWidth="3" className="route-path" strokeLinecap="round"/>
+
+                  {/* Markers */}
+                  <circle cx={route.fromXY[0]} cy={route.fromXY[1]} r="8" fill="#F4F5F4" />
+                  <circle cx={route.toXY[0]} cy={route.toXY[1]} r="8" fill="#D4A15F" />
+
+                  {/* Labels */}
+                  <text x={route.fromXY[0]} y={route.fromXY[1]-20} fill="#F4F5F4" fontSize="14" fontWeight="bold" textAnchor="middle" style={{paintOrder:"stroke", stroke:"#0A1422", strokeWidth:"4px"}}>{route.from}</text>
+                  <text x={route.toXY[0]} y={route.toXY[1]-20} fill="#D4A15F" fontSize="14" fontWeight="bold" textAnchor="middle" style={{paintOrder:"stroke", stroke:"#0A1422", strokeWidth:"4px"}}>{route.to}</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 reveal">
+            <h3 className="font-sans text-[11px] tracking-[0.32em] uppercase text-white/40 mb-6">Select A Lane</h3>
+            <div className="flex flex-col divide-y divide-white/10">
+              {ROUTES.map((r) => (
+                <button key={r.id} onClick={() => setActive(r.id)}
+                  className={'text-left py-4 flex items-center justify-between group transition-colors ' + (active===r.id?'text-amber':'text-white/70 hover:text-white')}>
+                  <span className="font-display text-sm md:text-base tracking-tight">{r.from} → {r.to}</span>
+                  <span className={'transition-transform ' + (active===r.id?'translate-x-1':'')}>→</span>
+                </button>
+              ))}
+            </div>
+            <div className="mt-8 p-6 border border-white/10 rounded-sm bg-midnight/50">
+                <div className="flex items-center gap-3 mb-2">
+                    <span className="w-2 h-2 rounded-full bg-amber animate-pulse"/>
+                    <div className="font-sans text-[10px] tracking-[0.28em] uppercase text-white/60">Active Route</div>
+                </div>
+                <div className="font-display text-xl text-white">{route.from} to {route.to}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   SHIPMENT SHOWCASE (Replaced Proof of Performance)
+   ========================================================= */
+function Shipments() {
+  const [videoOk, setVideoOk] = useState(true);
+  return (
+    <section id="shipments" className="bg-midnight text-white py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-14 reveal">
+          <div>
+            <span className="font-sans text-[11px] tracking-[0.32em] uppercase text-amber">Shipment Showcase</span>
+            <h2 className="mt-5 font-display font-semibold text-[clamp(2rem,4vw,3.5rem)]">Real Freight. Real Results.</h2>
+          </div>
+          <a href="#quote" className="btn-ghost px-6 py-3 mt-6 md:mt-0 text-[11px] tracking-[0.22em] uppercase font-semibold rounded-sm">Start Your Shipment</a>
+        </div>
+
+        {/* Shipment Cards Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          {SHIPMENTS.map((s, i) => (
+            <div key={i} className="reveal bg-deepnavy border border-white/5 rounded-sm overflow-hidden group hover:border-amber/30 transition-colors">
+              <div className="aspect-video overflow-hidden relative">
+                <img src={s.img} alt={s.commodity} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                <div className="absolute top-3 left-3 bg-midnight/80 px-2 py-1 rounded text-[10px] font-mono text-amber border border-amber/30">{s.id}</div>
+                <div className="absolute bottom-3 right-3">
+                    <span className={`inline-block px-2 py-1 rounded text-[10px] font-bold tracking-wider uppercase ${s.status === 'Delivered' ? 'bg-green-500/20 text-green-400' : 'bg-amber/20 text-amber'}`}>{s.status}</span>
+                </div>
+              </div>
+              <div className="p-5">
+                <h3 className="font-display text-lg font-bold text-white mb-1">{s.lane}</h3>
+                <div className="text-xs text-white/50 mb-3">{s.equip} • {s.weight}</div>
+                <div className="text-sm text-white/70">{s.commodity}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Operations Gallery & Video */}
+        <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div className="reveal">
+                <h3 className="font-display text-2xl font-bold mb-4">Truck Shipments in Action</h3>
+                <p className="text-white/60 leading-relaxed mb-6">From loading docks to highway miles, our operations team ensures every shipment is handled with precision. Watch how we manage loading, unloading, and carrier coordination.</p>
+                <ul className="space-y-3 text-sm text-white/70">
+                    <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-amber rounded-full"/> Real-time load tracking</li>
+                    <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-amber rounded-full"/> Professional loading & unloading</li>
+                    <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-amber rounded-full"/> Dedicated agent network</li>
+                </ul>
+            </div>
+            <div className="reveal video-container aspect-video bg-gray-900 relative">
+                {videoOk ? (
+                    <video className="w-full h-full object-cover opacity-100 hover:opacity-100 transition-opacity" autoPlay muted loop playsInline
+                        onError={() => setVideoOk(false)}>
+                        {/* Working Pexels Video: Truck on highway */}
+                        <source src="https://videos.pexels.com/video-files/2053100/2053100-hd_1920_1080_30fps.mp4" type="video/mp4" />
+                    </video>
+                ) : (
+                    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1000&q=80" alt="Trucking" className="w-full h-full object-cover" />
+                )}
+                <div className="">
+                    <div className="">
+                        <svg />
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   REVIEWS / TESTIMONIALS
+   ========================================================= */
+function Reviews() {
+  return (
+    <section id="reviews" className="bg-deepnavy text-white py-24 md:py-36 relative">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="text-center mb-16 reveal">
+            <span className="font-sans text-[11px] tracking-[0.32em] uppercase text-amber">Client Feedback</span>
+            <h2 className="mt-5 font-display font-semibold text-[clamp(2rem,4vw,3rem)]">Trusted by Shippers & Carriers</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+            {TESTIMONIALS.map((t, i) => (
+                <div key={i} className="reveal bg-midnight/50 p-8 border border-white/5 rounded-sm hover:border-amber/30 transition-colors">
+                    <div className="text-amber text-3xl mb-4">"</div>
+                    <p className="text-white/80 italic leading-relaxed mb-6">{t.quote}</p>
+                    <div>
+                        <div className="font-bold text-white">{t.name}</div>
+                        <div className="text-xs text-amber uppercase tracking-wider mt-1">{t.company}</div>
+                    </div>
+                </div>
+            ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   QUOTE FORM
+   ========================================================= */
+function QuoteForm() {
+  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({});
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  return (
+    <section id="quote" className="bg-offwhite text-midnight py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="lg:col-span-5 reveal">
+          <LogoMark className="w-16 h-16 mb-6" />
+          <span className="font-sans text-[11px] tracking-[0.32em] uppercase text-slate">Quote Request</span>
+          <h2 className="mt-3 font-display font-semibold text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] tracking-[-0.02em]">Let's Move<br/>Your Freight.</h2>
+          <p className="mt-6 text-slate leading-relaxed max-w-md">Share a few details about your shipment and our team will follow up with a customized solution.</p>
+        </div>
+
+        <div className="lg:col-span-7 reveal">
+          {sent ? (
+            <div className="border border-midnight/10 p-10 md:p-14 bg-white">
+              <div className="text-amber font-display text-2xl mb-3">Thank you.</div>
+              <h3 className="font-display text-3xl md:text-4xl font-semibold mb-4">Request received.</h3>
+              <p className="text-slate leading-relaxed">Your freight request has been captured. Our team will reach out shortly.</p>
+              <button onClick={() => { setSent(false); setForm({}); }} className="mt-8 font-sans text-[12px] tracking-[0.22em] uppercase text-midnight hover:text-amber transition-colors">← Submit another request</button>
+            </div>
+          ) : (
+            <form onSubmit={(e)=>{e.preventDefault();setSent(true);}} className="bg-white p-8 md:p-12 border border-midnight/5 shadow-xl">
+              <div className="mb-8">
+                <div className="font-sans text-[11px] tracking-[0.28em] uppercase text-slate mb-6 border-b border-slate/20 pb-2">Contact Information</div>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <label className="block"><span className="form-label">Full Name</span><input name="name" required className="form-field" value={form.name||''} onChange={set('name')} /></label>
+                  <label className="block"><span className="form-label">Company</span><input name="company" className="form-field" value={form.company||''} onChange={set('company')} /></label>
+                  <label className="block"><span className="form-label">Email</span><input name="email" type="email" required className="form-field" value={form.email||''} onChange={set('email')} /></label>
+                  <label className="block"><span className="form-label">Phone</span><input name="phone" type="tel" className="form-field" value={form.phone||''} onChange={set('phone')} /></label>
+                </div>
+              </div>
+              <div className="mb-8">
+                <div className="font-sans text-[11px] tracking-[0.28em] uppercase text-slate mb-6 border-b border-slate/20 pb-2">Shipment Details</div>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <label className="block"><span className="form-label">Pickup Location</span><input name="pickup" required className="form-field" value={form.pickup||''} onChange={set('pickup')} /></label>
+                  <label className="block"><span className="form-label">Delivery Location</span><input name="delivery" required className="form-field" value={form.delivery||''} onChange={set('delivery')} /></label>
+                  <label className="block"><span className="form-label">Equipment Required</span>
+                    <select name="equip" className="form-field" value={form.equip||''} onChange={set('equip')}>
+                      <option value="">Select...</option>
+                      {['Dry Van','Reefer','Flatbed','Step Deck','Box Truck','Hotshot','Cargo Van','Power Only'].map(o => <option key={o} value={o}>{o}</option>)}
+                    </select>
+                  </label>
+                  <label className="block"><span className="form-label">Weight (lbs)</span><input name="weight" className="form-field" value={form.weight||''} onChange={set('weight')} /></label>
+                </div>
+              </div>
+              <button type="submit" className="w-full btn-amber py-4 text-[11px] tracking-[0.24em] uppercase font-semibold rounded-sm">Submit Freight Request →</button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   CONTACT & FOOTER (With Social Media)
+   ========================================================= */
+function Contact() {
+  return (
+    <section id="contact" className="bg-midnight text-white py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1800&q=80')] bg-cover bg-center opacity-10"></div>
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative z-10 text-center">
+        <div className="reveal">
+          <LogoMark className="w-20 h-20 mx-auto mb-8" />
+          <h2 className="font-display font-semibold text-[clamp(2.2rem,5vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">Ready for the <span className="text-amber">Road Ahead?</span></h2>
+          <p className="mt-8 text-white/60 max-w-xl mx-auto text-lg">Let's build a transportation solution around your next shipment.</p>
+          <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="mailto:knntranport@gmail.com" className="btn-amber px-8 py-4 text-[11px] tracking-[0.24em] uppercase font-semibold rounded-sm">Email Us</a>
+            <a href="tel:+14642076300" className="btn-ghost px-8 py-4 text-[11px] tracking-[0.24em] uppercase font-semibold rounded-sm">Call (464) 207-6300</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-deepnavy text-white pt-20 pb-10 border-t border-white/5">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+          
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-3 mb-6">
+              <LogoMark className="w-10 h-10" />
+              <span className="font-display font-bold text-lg tracking-wider">PURE INTENTIONS</span>
+            </div>
+            <p className="text-white/50 text-sm leading-relaxed mb-6">Moving Freight. Driven by Purpose. Uniting as 1 Logistics Circle.</p>
+            {/* Social Media Links */}
+            <div className="flex gap-4">
+                <a href="#" className="social-icon text-white/60 hover:text-amber" aria-label="Facebook">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="#" className="social-icon text-white/60 hover:text-amber" aria-label="Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="#" className="social-icon text-white/60 hover:text-amber" aria-label="LinkedIn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+            </div>
+          </div>
+
+          <div>
+            <h5 className="font-sans text-[10px] tracking-[0.3em] uppercase text-amber mb-5">Contact</h5>
+            <ul className="space-y-3 text-sm text-white/60">
+              <li>7627 Lake Street, Suite 206<br/>River Forest, IL 60305</li>
+              <li><a href="tel:+14642076300" className="hover:text-amber transition-colors">(464) 207-6300</a></li>
+              <li><a href="mailto:knntranport@gmail.com" className="hover:text-amber transition-colors">knntranport@gmail.com</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-sans text-[10px] tracking-[0.3em] uppercase text-amber mb-5">Company</h5>
+            <ul className="space-y-3 text-sm text-white/60">
+              <li><a href="#why-us" className="hover:text-amber transition-colors">Why Us</a></li>
+              <li><a href="#fleet" className="hover:text-amber transition-colors">Our Fleet</a></li>
+              <li><a href="#network" className="hover:text-amber transition-colors">Network Map</a></li>
+              <li><a href="#shipments" className="hover:text-amber transition-colors">Shipments</a></li>
+              <li><a href="#quote" className="hover:text-amber transition-colors">Request Quote</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-sans text-[10px] tracking-[0.3em] uppercase text-amber mb-5">Compliance</h5>
+            <div className="bg-midnight border border-white/10 p-4 rounded-sm">
+              <div className="font-sans text-[10px] tracking-[0.2em] text-white/50 uppercase mb-2">Authorized Authority</div>
+              <ul className="space-y-1 font-mono text-sm text-white">
+                <li>USDOT: <span className="text-amber">6134183</span></li>
+                <li>MC: <span className="text-amber">99313931</span></li>
+                <li>BROKER MC: <span className="text-amber">65507424</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+        
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 font-sans text-[10px] tracking-[0.24em] uppercase text-white/40">
+          <div>© {new Date().getFullYear()} Pure Intentions Inc. All rights reserved.</div>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-amber transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-amber transition-colors">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function App() {
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className="bg-midnight">
+      <Navbar />
+      <main>
+        <Hero />
+        <WhyUs />
+        <Fleet />
+        <NetworkMap />
+        <Shipments />
+        <Reviews />
+        <QuoteForm />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
